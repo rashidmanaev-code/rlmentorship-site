@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R&amp;L's Beginner's Guide to AI Dropshipping</title>
+<meta name="description" content="An online mentorship for beginners who want to start their first e-commerce store: video course, written guides, a private Discord community and daily calls with the mentors.">
+<style>
+  :root {
+    --ink: #0e1220;
+    --body: #3b4257;
+    --muted: #6b7288;
+    --line: #e6e8ef;
+    --bg: #ffffff;
+    --soft: #f6f7fb;
+    --night: #0b0f1e;
+    --night-2: #141a33;
+    --accent: #5b6cff;
+    --accent-2: #8f5bff;
+    --mint: #37d6a0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--body);
+    background: var(--bg);
+    line-height: 1.65;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { color: var(--ink); letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+  a { color: inherit; }
+
+  /* Top bar */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(11, 15, 30, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; text-decoration: none; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .brand span.long { font-size: 15px; }
+  nav { display: flex; align-items: center; gap: 22px; }
+  nav a { color: rgba(255,255,255,0.72); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: #fff; }
+  nav a.cta { color: #fff; background: rgba(255,255,255,0.12); padding: 8px 16px; border-radius: 999px; }
+
+  /* Hero */
+  .hero { background: radial-gradient(900px 480px at 80% -10%, rgba(143,91,255,0.35), transparent 60%), radial-gradient(700px 420px at 0% 0%, rgba(91,108,255,0.30), transparent 60%), linear-gradient(180deg, var(--night), var(--night-2)); color: #fff; padding: 96px 0 88px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 6px 14px; margin-bottom: 26px; }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); display: inline-block; }
+  .hero h1 { color: #fff; font-size: clamp(38px, 6vw, 64px); max-width: 820px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, #a9b3ff, #d2b8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 20px; color: rgba(255,255,255,0.78); max-width: 640px; margin: 22px 0 34px; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; padding: 15px 28px; border-radius: 12px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 30px rgba(91,108,255,0.35); transition: transform .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: transparent; box-shadow: none; border: 1px solid rgba(255,255,255,0.25); }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 64px; }
+  .fact { border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); border-radius: 14px; padding: 18px 20px; }
+  .fact b { display: block; color: #fff; font-size: 28px; letter-spacing: -0.02em; }
+  .fact span { color: rgba(255,255,255,0.68); font-size: 14px; }
+
+  /* Sections */
+  section { padding: 88px 0; }
+  section.soft { background: var(--soft); }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+  h2 { font-size: clamp(28px, 4vw, 40px); max-width: 640px; }
+  .sub { color: var(--muted); max-width: 620px; margin: 14px 0 44px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px; transition: box-shadow .2s ease, transform .2s ease; }
+  .card:hover { box-shadow: 0 14px 40px rgba(14,18,32,0.08); transform: translateY(-3px); }
+  .icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px; background: linear-gradient(135deg, rgba(91,108,255,0.14), rgba(143,91,255,0.14)); color: var(--accent); }
+  .icon svg { width: 22px; height: 22px; }
+  .card h3 { font-size: 19px; margin-bottom: 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  /* Steps */
+  .path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: step -1; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; counter-increment: step; }
+  .step::before { content: "Step " counter(step); display: block; color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+  .step b { color: var(--ink); display: block; font-size: 17px; line-height: 1.3; }
+
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; }
+  .how div { padding-left: 18px; border-left: 3px solid var(--accent); }
+  .how b { color: var(--ink); display: block; margin-bottom: 4px; }
+  .how span { color: var(--muted); font-size: 16px; }
+
+  /* Price */
+  .price-card { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(14,18,32,0.10); background: #fff; }
+  .price-left { padding: 40px; }
+  .price-left h3 { font-size: 24px; margin-bottom: 18px; }
+  .ticks { list-style: none; padding: 0; margin: 0; }
+  .ticks li { padding-left: 30px; position: relative; margin-bottom: 10px; color: var(--body); }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: 7px; width: 18px; height: 18px; border-radius: 50%; background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat; }
+  .price-right { background: linear-gradient(160deg, var(--night), var(--night-2)); color: #fff; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+  .amount { font-size: 54px; font-weight: 800; letter-spacing: -0.03em; color: #fff; line-height: 1; }
+  .amount small { font-size: 20px; font-weight: 600; color: rgba(255,255,255,0.7); margin-left: 6px; }
+  .price-right p { color: rgba(255,255,255,0.72); font-size: 15px; margin: 12px 0 26px; }
+  .price-right .btn { text-align: center; }
+  .fine { color: var(--muted); font-size: 15px; margin-top: 22px; max-width: 760px; }
+
+  /* Policies */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 30px; }
+  .panel h3 { font-size: 22px; margin-bottom: 14px; }
+  .panel p, .panel li { font-size: 16px; color: var(--body); }
+  .panel ul { padding-left: 20px; margin: 0; }
+  .panel li { margin-bottom: 10px; }
+  .panel strong { color: var(--ink); }
+
+  /* Contact */
+  .contact { background: linear-gradient(160deg, var(--night), var(--night-2)); color: rgba(255,255,255,0.78); }
+  .contact h2 { color: #fff; }
+  .contact .eyebrow { color: #a9b3ff; }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .contact-grid div { border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); border-radius: 14px; padding: 22px; }
+  .contact-grid b { display: block; color: #fff; margin-bottom: 6px; }
+  .contact-grid a { color: #c9d0ff; }
+  .todo { background: #ffe680; color: #3a2f00; padding: 0 5px; border-radius: 4px; }
+
+  footer { background: var(--night); color: rgba(255,255,255,0.55); font-size: 14px; padding: 26px 0 40px; border-top: 1px solid rgba(255,255,255,0.08); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; margin-left: 18px; }
+
+  @media (max-width: 860px) {
+    nav a:not(.cta) { display: none; }
+    .brand span.long { display: none; }
+    .facts, .path { grid-template-columns: repeat(2, 1fr); }
+    .grid, .how, .two, .contact-grid, .price-card { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .hero { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">R&amp;L</span><span class="long">Beginner's Guide to AI Dropshipping</span></a>
+    <nav>
+      <a href="#what-you-get">What you get</a>
+      <a href="#path">The path</a>
+      <a href="#refunds">Refunds</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#price">Join</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="pill"><i></i> Online mentorship for beginners</div>
+    <h1>Start your first online store, <em>one step at a time.</em></h1>
+    <p class="lead">R&amp;L's Beginner's Guide to AI Dropshipping takes you from no experience to a live store with running ads. Eight clear steps, a full video course, and mentors on a call every day.</p>
+    <div class="actions">
+      <a class="btn" href="#price">Join the mentorship</a>
+      <a class="btn ghost" href="#what-you-get">See what you get</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>8</b><span>steps, done in order</span></div>
+      <div class="fact"><b>10</b><span>video lessons</span></div>
+      <div class="fact"><b>Daily</b><span>group calls with mentors</span></div>
+      <div class="fact"><b>3</b><span>mentors to ask</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="what-you-get">
+  <div class="wrap">
+    <div class="eyebrow">What you get</div>
+    <h2>Everything you need to go from zero to a launched store.</h2>
+    <p class="sub">You do not need to know anything before you start. Each part below is included in the price.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div>
+        <h3>Video course</h3>
+        <p>Ten video lessons that take you through the whole path in order, from picking a product to scaling ads.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></div>
+        <h3>Step-by-step guides</h3>
+        <p>A written checklist for every step, plus a word list that explains each term in plain language.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+        <h3>Private Discord community</h3>
+        <p>A members-only server with a channel for each step and a place to post questions with screenshots.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3z"/></svg></div>
+        <h3>Daily calls</h3>
+        <p>A group call with a mentor every day. Bring your question, share your screen, get an answer.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+        <h3>AI helper pack</h3>
+        <p>Ready-made instruction files, so your own AI assistant knows the course and answers in seconds.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg></div>
+        <h3>Feedback on your work</h3>
+        <p>A mentor checks what you post after the key steps before you move on to the next one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="path" class="soft">
+  <div class="wrap">
+    <div class="eyebrow">The path</div>
+    <h2>Eight steps. One at a time.</h2>
+    <p class="sub">One product, one store, customers in Norway, ads on Facebook and Instagram. Each step has its own channel and its own checklist.</p>
+    <div class="path">
+      <div class="step"><b>Start here: tools and setup</b></div>
+      <div class="step"><b>Find a product</b></div>
+      <div class="step"><b>Know the buyer</b></div>
+      <div class="step"><b>Build the store</b></div>
+      <div class="step"><b>Make ads</b></div>
+      <div class="step"><b>Launch and read the numbers</b></div>
+      <div class="step"><b>Money and supplier</b></div>
+      <div class="step"><b>Scale what works</b></div>
+    </div>
+    <div class="how">
+      <div><b>1. You pay once</b><span>Through a secure payment link. No subscription.</span></div>
+      <div><b>2. You get your invite</b><span>The Discord invite arrives by email, normally within 24 hours.</span></div>
+      <div><b>3. You start at step 0</b><span>Work at your own pace and ask for help when you are stuck.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="eyebrow">Price</div>
+    <h2>One payment. Full access.</h2>
+    <p class="sub">No monthly fee and no upsells inside the mentorship.</p>
+    <div class="price-card">
+      <div class="price-left">
+        <h3>The mentorship includes</h3>
+        <ul class="ticks">
+          <li>All ten video lessons</li>
+          <li>The written guide for all eight steps</li>
+          <li>The private Discord community</li>
+          <li>Daily group calls with the mentors</li>
+          <li>The AI helper pack</li>
+          <li>Mentor feedback after the key steps</li>
+        </ul>
+      </div>
+      <div class="price-right">
+        <div class="amount">20,000<small>NOK</small></div>
+        <p>One-time payment. Access is given after payment.</p>
+        <a class="btn" href="mailto:selimmanaev@gmail.com?subject=I%20want%20to%20join%20the%20mentorship">Join the mentorship</a>
+      </div>
+    </div>
+    <p class="fine">The price covers the course, the community and the calls. It does not cover your own business costs, such as your store subscription, the tools you choose to use, or your advertising budget. The mentorship is in English. You must be 18 or older.</p>
+  </div>
+</section>
+
+<section id="refunds" class="soft">
+  <div class="wrap">
+    <div class="eyebrow">Policies</div>
+    <h2>Refunds and terms, in plain words.</h2>
+    <p class="sub">Please read these before you pay.</p>
+    <div class="two">
+      <div class="panel">
+        <h3>Refund policy</h3>
+        <p>The mentorship is digital content and access is given right after payment. For that reason we do not offer refunds once access to the Discord server and the course material has been given.</p>
+        <p>When you buy, you ask for access to start straight away and you accept that the right to cancel ends when access is given.</p>
+        <p>If you were charged by mistake, charged twice, or did not receive access, contact us and we will fix it or return the payment.</p>
+      </div>
+      <div class="panel" id="terms">
+        <h3>Terms</h3>
+        <ul>
+          <li><strong>What this is.</strong> An educational programme. We teach a method and give feedback. We do not run your business for you.</li>
+          <li><strong>No promise of results.</strong> We make no guarantee of sales, income or profit. What you earn depends on your own product, work, budget and market, and you can lose the money you spend on your store and ads.</li>
+          <li><strong>Access.</strong> Access is personal. Do not share your invite, the videos or the files. Members who share material or harass others may be removed without a refund.</li>
+          <li><strong>Delivery.</strong> Access is delivered digitally through Discord. Nothing is shipped.</li>
+          <li><strong>Privacy.</strong> We use your name, email and Discord name to give you access and to answer you. We do not sell your data. Payments are handled by our payment provider; we never see your card number.</li>
+          <li><strong>Changes.</strong> We may update the course material and the call times. Members are told in the Discord server.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>Questions before you join?</h2>
+    <p class="sub" style="color: rgba(255,255,255,0.7);">Write to us about the mentorship or about a payment. We answer within two working days.</p>
+    <div class="contact-grid">
+      <div><b>Email</b><a href="mailto:selimmanaev@gmail.com">selimmanaev@gmail.com</a></div>
+      <div><b>Sold by</b>NOXCHI LIMITED<br>Unit 2904-05, 29/F, Universal Trade Centre, 3 Arbuthnot Road, Central, Hong Kong<br>Business registration no. 81338244</div>
+      <div><b>Mentors</b>Rashid, Selim and Lorik</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 NOXCHI LIMITED</div>
+    <div><a href="#refunds">Refund policy</a><a href="#terms">Terms</a><a href="#contact">Contact</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
