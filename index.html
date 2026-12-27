@@ -101,8 +101,37 @@
   .price-right .btn { text-align: center; }
   .fine { color: var(--muted); font-size: 15px; margin-top: 22px; max-width: 760px; }
 
+  /* Checkout */
+  .operator { font-size: 15px; color: rgba(255,255,255,0.72); margin: 26px 0 0; }
+  .order { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  .stack { display: grid; gap: 22px; }
+  .panel .product { color: var(--ink); font-weight: 700; font-size: 18px; line-height: 1.4; margin: 0 0 16px; }
+  .panel .ticks { padding-left: 0; }
+  .panel .ticks li { margin-bottom: 8px; }
+  .totals { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; }
+  .totals p { margin: 0 0 8px; }
+  .totals .total { color: var(--ink); font-weight: 700; font-size: 18px; }
+  .panel ol { padding-left: 22px; margin: 0; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; color: var(--ink); font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .field label span { color: var(--muted); font-weight: 400; }
+  .field input { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid #858ca1; border-radius: 10px; padding: 12px 14px; }
+  .check { display: flex; gap: 12px; align-items: flex-start; margin: 22px 0; font-size: 15px; line-height: 1.5; }
+  .check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); }
+  .field input:focus-visible, .check input:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button.btn { width: 100%; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  .sent { margin-top: 20px; padding: 16px 18px; border: 1px solid var(--mint); background: rgba(55,214,160,0.12); border-radius: 12px; }
+  .sent p { margin: 0; color: var(--ink); }
+  .sent p + p { margin-top: 10px; }
+  .sent a, .mail { overflow-wrap: anywhere; }
+
   /* Policies */
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .policies { display: grid; gap: 22px; }
+  .policies .panel, #support { scroll-margin-top: 88px; }
+  .panel h4 { color: var(--ink); font-size: 17px; line-height: 1.3; margin: 0 0 6px; }
+  .clauses { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 36px; }
+  .clauses p { margin: 0; }
+  .clauses p + p { margin-top: 10px; }
   .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 30px; }
   .panel h3 { font-size: 22px; margin-bottom: 14px; }
   .panel p, .panel li { font-size: 16px; color: var(--body); }
@@ -118,19 +147,27 @@
   .contact-grid div { border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); border-radius: 14px; padding: 22px; }
   .contact-grid b { display: block; color: #fff; margin-bottom: 6px; }
   .contact-grid a { color: #c9d0ff; }
+  .contact h3 { color: #fff; font-size: 24px; margin-top: 56px; }
+  .contact .support-grid { margin-top: 20px; }
   .todo { background: #ffe680; color: #3a2f00; padding: 0 5px; border-radius: 4px; }
 
-  footer { background: var(--night); color: rgba(255,255,255,0.55); font-size: 14px; padding: 26px 0 40px; border-top: 1px solid rgba(255,255,255,0.08); }
+  footer { background: var(--night); color: rgba(255,255,255,0.7); font-size: 14px; padding: 26px 0 40px; border-top: 1px solid rgba(255,255,255,0.08); }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  footer a { color: rgba(255,255,255,0.7); text-decoration: none; margin-left: 18px; }
+  footer { line-height: 1.7; }
+  footer strong { color: #fff; }
+  footer a { color: rgba(255,255,255,0.78); }
+  footer .links { display: flex; flex-wrap: wrap; gap: 8px 18px; align-content: flex-start; }
 
   @media (max-width: 860px) {
     nav a:not(.cta) { display: none; }
     .brand span.long { display: none; }
     .facts, .path { grid-template-columns: repeat(2, 1fr); }
-    .grid, .how, .two, .contact-grid, .price-card { grid-template-columns: 1fr; }
-    section { padding: 64px 0; }
+    .grid, .how, .contact-grid, .price-card, .order, .clauses { grid-template-columns: minmax(0, 1fr); }
+    section { padding: 64px 0; scroll-margin-top: 24px; }
     .hero { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    .panel, .price-left, .price-right { padding: 24px; }
   }
 </style>
 </head>
@@ -144,7 +181,7 @@
       <a href="#path">The path</a>
       <a href="#refunds">Refunds</a>
       <a href="#contact">Contact</a>
-      <a class="cta" href="#price">Join</a>
+      <a class="cta" href="#checkout">Join</a>
     </nav>
   </div>
 </header>
@@ -155,11 +192,12 @@
   <div class="wrap">
     <div class="pill"><i></i> Online mentorship for beginners</div>
     <h1>Start your first online store, <em>one step at a time.</em></h1>
-    <p class="lead">R&amp;L's Beginner's Guide to AI Dropshipping takes you from no experience to a live store with running ads. Eight clear steps, a full video course, and mentors on a call every day.</p>
+    <p class="lead">R&amp;L's Beginner's Guide to AI Dropshipping teaches you, step by step, how to set up an online store and run your first ads. Eight clear steps, a full video course, and mentors on a call every day.</p>
     <div class="actions">
-      <a class="btn" href="#price">Join the mentorship</a>
+      <a class="btn" href="#checkout">Join the mentorship</a>
       <a class="btn ghost" href="#what-you-get">See what you get</a>
     </div>
+    <p class="operator">R&amp;L's Beginner's Guide to AI Dropshipping is operated by NOXCHI LIMITED, Hong Kong.</p>
     <div class="facts">
       <div class="fact"><b>8</b><span>steps, done in order</span></div>
       <div class="fact"><b>10</b><span>video lessons</span></div>
@@ -172,7 +210,7 @@
 <section id="what-you-get">
   <div class="wrap">
     <div class="eyebrow">What you get</div>
-    <h2>Everything you need to go from zero to a launched store.</h2>
+    <h2>Everything we teach, from the first idea to launching your store.</h2>
     <p class="sub">You do not need to know anything before you start. Each part below is included in the price.</p>
     <div class="grid">
       <div class="card">
@@ -225,8 +263,8 @@
       <div class="step"><b>Scale what works</b></div>
     </div>
     <div class="how">
-      <div><b>1. You pay once</b><span>Through a secure payment link. No subscription.</span></div>
-      <div><b>2. You get your invite</b><span>The Discord invite arrives by email, normally within 24 hours.</span></div>
+      <div><b>1. You order and pay once</b><span>Place your order below and pay through a secure card payment link. No subscription.</span></div>
+      <div><b>2. You get your invite</b><span>Your Discord invite and course access arrive by email within 1-7 days of payment, usually the same day.</span></div>
       <div><b>3. You start at step 0</b><span>Work at your own pace and ask for help when you are stuck.</span></div>
     </div>
   </div>
@@ -252,36 +290,189 @@
       <div class="price-right">
         <div class="amount">20,000<small>NOK</small></div>
         <p>One-time payment. Access is given after payment.</p>
-        <a class="btn" href="mailto:selimmanaev@gmail.com?subject=I%20want%20to%20join%20the%20mentorship">Join the mentorship</a>
+        <a class="btn" href="#checkout">Join the mentorship</a>
       </div>
     </div>
     <p class="fine">The price covers the course, the community and the calls. It does not cover your own business costs, such as your store subscription, the tools you choose to use, or your advertising budget. The mentorship is in English. You must be 18 or older.</p>
   </div>
 </section>
 
-<section id="refunds" class="soft">
+<section id="checkout" class="soft">
+  <div class="wrap">
+    <div class="eyebrow">Checkout</div>
+    <h2>Place your order.</h2>
+    <p class="sub">Check the summary, fill in the form, and we will email you a payment link.</p>
+    <div class="order">
+      <div class="stack">
+        <div class="panel">
+          <h3>Order summary</h3>
+          <p class="product">R&amp;L's Beginner's Guide to AI Dropshipping - mentorship access</p>
+          <ul class="ticks">
+            <li>Step-by-step video course: 8 steps, 10 video lessons</li>
+            <li>Written guides and templates</li>
+            <li>Daily group calls with the 3 mentors</li>
+            <li>Private Discord community</li>
+          </ul>
+          <div class="totals">
+            <p>Price: 20,000 NOK</p>
+            <p class="total">Total: 20,000 NOK (one-time payment, no subscription)</p>
+            <p>Sold by NOXCHI LIMITED</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>How payment works</h3>
+          <ol>
+            <li>Place your order with the form on this page.</li>
+            <li>We email you a secure card payment link (Visa or Mastercard) within 1 business day.</li>
+            <li>After payment you receive your Discord invite and course access by email within 1-7 days, usually the same day.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Your details</h3>
+        <form id="order-form" action="mailto:selimmanaev@gmail.com?subject=Order%3A%20mentorship%20access" method="post" enctype="text/plain">
+          <div class="field">
+            <label for="order-name">Full name</label>
+            <input id="order-name" name="Full name" type="text" autocomplete="name" pattern=".*\S.*" title="Enter your full name" required>
+          </div>
+          <div class="field">
+            <label for="order-email">Email</label>
+            <input id="order-email" name="Email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="order-discord">Discord username <span>(optional)</span></label>
+            <input id="order-discord" name="Discord username" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="order-country">Country</label>
+            <input id="order-country" name="Country" type="text" autocomplete="country-name" pattern=".*\S.*" title="Enter your country" required>
+          </div>
+          <div class="check">
+            <input id="order-accept" name="Terms and Refund policy accepted" type="checkbox" value="Yes" required>
+            <label for="order-accept">I have read and accept the <a href="#terms">Terms &amp; Conditions</a> and the <a href="#refunds">Refund policy</a> (no refunds once access has been given)</label>
+          </div>
+          <button class="btn" type="submit">Place order</button>
+        </form>
+        <div role="status">
+          <div class="sent" id="order-sent" tabindex="-1" hidden>
+            <p>Your order is ready in your email app. Press send, and we will reply with your payment link within 1 business day.</p>
+            <p>If no email opened, write your order to <a href="mailto:selimmanaev@gmail.com">selimmanaev@gmail.com</a> with your full name, email, Discord username and country.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="policies">
   <div class="wrap">
     <div class="eyebrow">Policies</div>
-    <h2>Refunds and terms, in plain words.</h2>
-    <p class="sub">Please read these before you pay.</p>
-    <div class="two">
-      <div class="panel">
-        <h3>Refund policy</h3>
-        <p>The mentorship is digital content and access is given right after payment. For that reason we do not offer refunds once access to the Discord server and the course material has been given.</p>
-        <p>When you buy, you ask for access to start straight away and you accept that the right to cancel ends when access is given.</p>
-        <p>If you were charged by mistake, charged twice, or did not receive access, contact us and we will fix it or return the payment.</p>
-      </div>
+    <h2>Terms, refunds and privacy, in plain words.</h2>
+    <p class="sub">Please read these before you order.</p>
+    <div class="policies">
+
       <div class="panel" id="terms">
-        <h3>Terms</h3>
-        <ul>
-          <li><strong>What this is.</strong> An educational programme. We teach a method and give feedback. We do not run your business for you.</li>
-          <li><strong>No promise of results.</strong> We make no guarantee of sales, income or profit. What you earn depends on your own product, work, budget and market, and you can lose the money you spend on your store and ads.</li>
-          <li><strong>Access.</strong> Access is personal. Do not share your invite, the videos or the files. Members who share material or harass others may be removed without a refund.</li>
-          <li><strong>Delivery.</strong> Access is delivered digitally through Discord. Nothing is shipped.</li>
-          <li><strong>Privacy.</strong> We use your name, email and Discord name to give you access and to answer you. We do not sell your data. Payments are handled by our payment provider; we never see your card number.</li>
-          <li><strong>Changes.</strong> We may update the course material and the call times. Members are told in the Discord server.</li>
-        </ul>
+        <h3>Terms &amp; Conditions</h3>
+        <div class="clauses">
+          <div>
+            <h4>1. Who the seller is</h4>
+            <p>The seller is NOXCHI LIMITED, a Hong Kong company, Business Registration Number 81338244, Unit 2904-05, 29/F, Universal Trade Centre, 3 Arbuthnot Road, Central, Hong Kong. "We" and "us" in these terms means NOXCHI LIMITED.</p>
+          </div>
+          <div>
+            <h4>2. What is sold</h4>
+            <p>Access to R&amp;L's Beginner's Guide to AI Dropshipping, an online mentorship in English for people aged 18 or older. It includes everything listed under <a href="#price">Price</a>. We teach a method and give feedback. We do not run your business for you.</p>
+          </div>
+          <div>
+            <h4>3. Price and payment</h4>
+            <p>The price is 20,000 NOK, paid once. There is no subscription. You pay by card (Visa or Mastercard) through a secure payment link that we send you by email after you place your order.</p>
+          </div>
+          <div>
+            <h4>4. Delivery</h4>
+            <p>The mentorship is digital and nothing is shipped. You receive a personal Discord invite and course access by email within 1-7 days of payment, usually the same day.</p>
+          </div>
+          <div>
+            <h4>5. Member conduct</h4>
+            <p>Treat other members and the mentors with respect in the Discord and on calls. Do not share course material, your invite or your logins. For serious breaches we can remove your access without a refund.</p>
+          </div>
+          <div>
+            <h4>6. Intellectual property</h4>
+            <p>The videos, guides, templates and files belong to us or to those who license them to us. They are for your personal use as a member. You may not copy, resell or publish them.</p>
+          </div>
+          <div>
+            <h4>7. No guarantee of results</h4>
+            <p>The mentorship is education. Results depend on your own work, and we make no promises about income or outcomes. Running a store has costs, and you can lose the money you spend on your store and ads.</p>
+          </div>
+          <div>
+            <h4>8. Limitation of liability</h4>
+            <p>You make your own business decisions and are responsible for them. As far as the law allows, we are not liable for losses from your store, ads, suppliers or tools, and our total liability to you is limited to the amount you paid for the mentorship.</p>
+          </div>
+          <div>
+            <h4>9. Changes</h4>
+            <p>We may update the course material, the call times and these terms. Members are told about changes in the Discord. The terms shown here when you place your order apply to that order.</p>
+          </div>
+          <div>
+            <h4>10. Governing law</h4>
+            <p>These terms are governed by the laws of the Hong Kong Special Administrative Region. Nothing in these terms removes rights you have under mandatory consumer law in the country where you live.</p>
+          </div>
+        </div>
       </div>
+
+      <div class="panel" id="refunds">
+        <h3>Refund policy</h3>
+        <div class="clauses">
+          <div>
+            <h4>After access has been given</h4>
+            <p>The mentorship is a digital product, delivered by giving you access. There are no refunds once access has been given.</p>
+          </div>
+          <div>
+            <h4>Before access has been given</h4>
+            <p>If you have paid and have not yet received access, you can cancel by email and get a full refund to your original payment method.</p>
+          </div>
+          <div>
+            <h4>Duplicate or mistaken charges</h4>
+            <p>If you were charged twice or by mistake, we refund that charge in full.</p>
+          </div>
+          <div>
+            <h4>How to ask</h4>
+            <p>Email <a class="mail" href="mailto:selimmanaev@gmail.com">selimmanaev@gmail.com</a> with your name and payment date. We answer within 2 business days.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="privacy">
+        <h3>Privacy policy</h3>
+        <div class="clauses">
+          <div>
+            <h4>What we collect</h4>
+            <p>Your name, email, Discord username, country and order details. NOXCHI LIMITED is responsible for this data.</p>
+          </div>
+          <div>
+            <h4>Why we use it</h4>
+            <p>To give you access, to answer you, and to keep order records.</p>
+          </div>
+          <div>
+            <h4>Card details</h4>
+            <p>Card details are handled by our payment provider. We never see or store them.</p>
+          </div>
+          <div>
+            <h4>Who it is shared with</h4>
+            <p>Our payment provider, Discord (for the community) and our email provider. We do not sell your data.</p>
+          </div>
+          <div>
+            <h4>How long we keep it</h4>
+            <p>As long as you are a member, plus the time that record-keeping law requires.</p>
+          </div>
+          <div>
+            <h4>Your rights</h4>
+            <p>You can ask for a copy, a correction or deletion of your data by email: <a class="mail" href="mailto:selimmanaev@gmail.com">selimmanaev@gmail.com</a>.</p>
+          </div>
+          <div>
+            <h4>Cookies</h4>
+            <p>This site uses no tracking cookies.</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -290,11 +481,21 @@
   <div class="wrap">
     <div class="eyebrow">Contact</div>
     <h2>Questions before you join?</h2>
-    <p class="sub" style="color: rgba(255,255,255,0.7);">Write to us about the mentorship or about a payment. We answer within two working days.</p>
+    <p class="sub" style="color: rgba(255,255,255,0.7);">Write to us about the mentorship or about a payment. We answer within 2 business days.</p>
     <div class="contact-grid">
-      <div><b>Email</b><a href="mailto:selimmanaev@gmail.com">selimmanaev@gmail.com</a></div>
-      <div><b>Sold by</b>NOXCHI LIMITED<br>Unit 2904-05, 29/F, Universal Trade Centre, 3 Arbuthnot Road, Central, Hong Kong<br>Business registration no. 81338244</div>
+      <div><b>Company</b>NOXCHI LIMITED<br>Business Registration Number: 81338244<br>Unit 2904-05, 29/F, Universal Trade Centre, 3 Arbuthnot Road, Central, Hong Kong</div>
+      <div><b>Email</b><a class="mail" href="mailto:selimmanaev@gmail.com">selimmanaev@gmail.com</a>
+        <!-- PHONE: add here -->
+      </div>
       <div><b>Mentors</b>Rashid, Selim and Lorik</div>
+    </div>
+    <div id="support">
+      <h3>Complaints and customer service</h3>
+      <div class="contact-grid support-grid">
+        <div><b>Customer service</b>Support by email in English and Norwegian, Monday to Friday, 09:00-17:00 CET.</div>
+        <div><b>How to complain</b>Email <a class="mail" href="mailto:selimmanaev@gmail.com">selimmanaev@gmail.com</a> with your name, your order date and what went wrong.</div>
+        <div><b>What happens next</b>We acknowledge your complaint within 2 business days and aim to resolve it within 10 business days.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -303,10 +504,51 @@
 
 <footer>
   <div class="wrap">
-    <div>© 2026 NOXCHI LIMITED</div>
-    <div><a href="#refunds">Refund policy</a><a href="#terms">Terms</a><a href="#contact">Contact</a></div>
+    <div>
+      <strong>NOXCHI LIMITED</strong><br>
+      Business Registration Number: 81338244<br>
+      Unit 2904-05, 29/F, Universal Trade Centre, 3 Arbuthnot Road, Central, Hong Kong<br>
+      <a class="mail" href="mailto:selimmanaev@gmail.com">selimmanaev@gmail.com</a>
+      <!-- PHONE: add here -->
+      <br>© 2026 NOXCHI LIMITED
+    </div>
+    <div class="links"><a href="#terms">Terms &amp; Conditions</a><a href="#refunds">Refund policy</a><a href="#privacy">Privacy policy</a><a href="#support">Complaints and support</a></div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var form = document.getElementById("order-form");
+    var sent = document.getElementById("order-sent");
+
+    function value(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      var body = [
+        "Order: R&L's Beginner's Guide to AI Dropshipping - mentorship access",
+        "",
+        "Full name: " + value("order-name"),
+        "Email: " + value("order-email"),
+        "Discord username: " + (value("order-discord") || "not given"),
+        "Country: " + value("order-country"),
+        "Terms & Conditions and Refund policy accepted: yes",
+        "",
+        "Total: 20,000 NOK"
+      ].join("\r\n");
+
+      window.location.href = "mailto:selimmanaev@gmail.com?subject=" +
+        encodeURIComponent("Order: mentorship access") + "&body=" + encodeURIComponent(body);
+
+      sent.hidden = false;
+      sent.focus();
+    });
+  })();
+</script>
 
 </body>
 </html>
